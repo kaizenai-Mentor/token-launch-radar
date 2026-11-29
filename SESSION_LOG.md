@@ -28,3 +28,7 @@
 - Not submitted. Next steps need separate approvals: create the public repo
   `token-launch-radar`, push with a short-lived token (delete after), submit
   via the kit CLI with a transcript bundle.
+
+## 2026-11-29 ~06:45 WAT — pre-submit fix (submission subagent)
+- Pre-submit check on eeca9b3 failed thinking_reproduces (0.6% of counted lines traced to sessions: the committed kit/ held the 914k-line bundled CLI, kit.tar.gz and the sealed snapshot) and thinking_priced (0 usage rows).
+- Fix: removed kit/, kit.tar.gz and generated out/ from the repo (git rm --cached; files stay on disk for the CLI). Entry now mirrors the Gobble Run layout: main.ts, lib/, dashboard/, vendor/, screenshots/, docs. Usage rows still need attaching by the top-level agent via muse.db before re-bundle and submit.
